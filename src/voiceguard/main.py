@@ -6,6 +6,7 @@ from fastapi import APIRouter, FastAPI, Request, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
+from voiceguard.api.calls import router as calls_router
 from voiceguard.api.health import router as health_router
 from voiceguard.config import Settings, get_settings
 from voiceguard.logging import configure_logging
@@ -78,6 +79,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(health_router)
 
     api_v1_router = APIRouter(prefix=resolved_settings.API_V1_PREFIX)
+    api_v1_router.include_router(calls_router)
     app.include_router(api_v1_router)
 
     return app
