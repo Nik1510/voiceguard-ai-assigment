@@ -8,6 +8,7 @@ from fastapi.responses import JSONResponse
 
 from voiceguard.api.calls import router as calls_router
 from voiceguard.api.health import router as health_router
+from voiceguard.api.reports import router as reports_router
 from voiceguard.config import Settings, get_settings
 from voiceguard.logging import configure_logging
 from voiceguard.storage.database import create_engine_and_sessionmaker
@@ -80,6 +81,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     api_v1_router = APIRouter(prefix=resolved_settings.API_V1_PREFIX)
     api_v1_router.include_router(calls_router)
+    api_v1_router.include_router(reports_router)
     app.include_router(api_v1_router)
 
     return app

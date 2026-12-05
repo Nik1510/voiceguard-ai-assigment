@@ -164,3 +164,37 @@ class AuditRunResponse(BaseModel):
     invariant_checks: list[InvariantCheckResponse]
     created_at: datetime
     created: bool
+
+
+class ReportSummaryResponse(BaseModel):
+    """Aggregated safety and audit metrics queried from PostgreSQL."""
+
+    total_calls: int
+    total_audit_runs: int
+    status_counts: dict[str, int]
+    finding_severity_counts: dict[str, int]
+    llm_used_count: int
+
+
+class AuditHistoryItem(BaseModel):
+    """Summary item for paginated audit history."""
+
+    audit_run_id: uuid.UUID
+    call_id: uuid.UUID
+    external_call_id: str
+    agent_id: str
+    policy_version: str
+    status: AuditStatus
+    overall_severity: Severity
+    processing_time_ms: float
+    llm_used: bool
+    created_at: datetime
+
+
+class AuditHistoryResponse(BaseModel):
+    """Paginated audit history response."""
+
+    total: int
+    limit: int
+    offset: int
+    items: list[AuditHistoryItem]
